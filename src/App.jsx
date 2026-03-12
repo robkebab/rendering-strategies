@@ -1,3 +1,8 @@
+import './App.css'
+import Header from './components/Header'
+import Post from './components/Post'
+import Footer from './components/Footer'
+
 const posts = [
   {
     title: "Why I Switched to Plain HTML",
@@ -14,16 +19,20 @@ const posts = [
     date: "2026-03-08",
     body: "First post. Nothing fancy here — just a simple blog to collect some thoughts. More to come."
   }
-];
+]
 
-const container = document.getElementById("posts");
+function App() {
+  return (
+    <>
+      <Header />
+      <main>
+        {posts.map((post) => (
+          <Post key={post.date} title={post.title} date={post.date} body={post.body} />
+        ))}
+      </main>
+      <Footer />
+    </>
+  )
+}
 
-posts.forEach(post => {
-  const article = document.createElement("article");
-  article.innerHTML = `
-    <h2>${post.title}</h2>
-    <time datetime="${post.date}">${post.date}</time>
-    <p>${post.body}</p>
-  `;
-  container.appendChild(article);
-});
+export default App
